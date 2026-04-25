@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học Thuốc Đông Y — Giải Biểu</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #1D9E75; --green-light: #E1F5EE; --green-mid: #0F6E56;
+    --amber: #BA7517; --amber-light: #FAEEDA; --amber-dark: #633806;
+    --red-light: #FCEBEB; --red-mid: #A32D2D;
+    --blue-light: #E6F1FB; --blue-mid: #185FA5;
+    --bg: #FAFAF8; --surface: #FFFFFF; --surface2: #F4F3EF;
+    --border: rgba(0,0,0,0.09); --border2: rgba(0,0,0,0.15);
+    --text: #1a1a18; --text2: #5a5a55; --text3: #8a8a82;
+    --radius: 12px; --radius-sm: 8px; --radius-pill: 20px;
+    --shadow: 0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d3d2b 0%, #1a5c40 50%, #0F6E56 100%);
+    padding: 64px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.12); color: #9FE1CB; font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: var(--radius-pill); border: 1px solid rgba(255,255,255,0.18); margin-bottom: 20px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 48px); color: #fff; margin-bottom: 14px; line-height: 1.2; }
+  .hero h1 span { color: #5DCAA5; }
+  .hero p { font-size: 16px; color: rgba(255,255,255,0.72); max-width: 520px; margin: 0 auto 32px; }
+  .hero-stats { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 28px; font-weight: 600; color: #5DCAA5; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+
+  /* ── NAV TABS ── */
+  .nav-wrap { position: sticky; top: 0; z-index: 100; background: rgba(250,250,248,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+  .nav-inner { max-width: 900px; margin: 0 auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .nav-tab { padding: 7px 18px; border: 1px solid var(--border2); border-radius: var(--radius-pill); background: transparent; cursor: pointer; font-size: 13px; font-family: 'Be Vietnam Pro', sans-serif; color: var(--text2); transition: all 0.15s; font-weight: 500; }
+  .nav-tab.active { background: var(--green); color: #fff; border-color: var(--green); }
+  .nav-tab:hover:not(.active) { background: var(--surface2); }
+
+  /* ── MAIN CONTENT ── */
+  .main { padding: 28px 16px 60px; }
+
+  /* ── SEARCH ── */
+  .search-wrap { margin-bottom: 20px; position: relative; }
+  .search-wrap input { width: 100%; padding: 11px 16px 11px 42px; border: 1px solid var(--border2); border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 14px; font-family: 'Be Vietnam Pro', sans-serif; outline: none; transition: border 0.15s; }
+  .search-wrap input:focus { border-color: var(--green); }
+  .search-wrap::before { content: '🔍'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; pointer-events: none; }
+
+  /* ── FILTER CHIPS ── */
+  .chips { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+  .chip { padding: 6px 14px; border: 1px solid var(--border2); border-radius: var(--radius-pill); background: transparent; cursor: pointer; font-size: 12px; font-family: 'Be Vietnam Pro', sans-serif; color: var(--text2); transition: all 0.15s; font-weight: 500; }
+  .chip.active { background: var(--green-light); color: var(--green-mid); border-color: var(--green); }
+  .chip:hover:not(.active) { background: var(--surface2); }
+
+  /* ── CARDS ── */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; cursor: pointer; transition: all 0.15s; }
+  .card:hover { border-color: var(--green); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .card-emoji { font-size: 34px; margin-bottom: 10px; display: block; }
+  .card-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .card-latin { font-size: 11px; color: var(--text3); font-style: italic; margin-bottom: 8px; }
+  .card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+  .badge { font-size: 11px; padding: 2px 9px; border-radius: 10px; font-weight: 500; }
+  .badge-han { background: var(--blue-light); color: var(--blue-mid); }
+  .badge-nhiet { background: var(--red-light); color: var(--red-mid); }
+  .badge-thap { background: var(--green-light); color: var(--green-mid); }
+
+  /* ── DETAIL PANEL ── */
+  .detail { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; display: none; animation: slideIn 0.2s ease; }
+  .detail.open { display: block; }
+  @keyframes slideIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+  .detail-top { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 20px; }
+  .detail-icon { font-size: 56px; line-height: 1; flex-shrink: 0; }
+  .detail-info h2 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .detail-info .latin { font-size: 13px; color: var(--text2); font-style: italic; }
+  .detail-info .family { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .props-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 16px 0; }
+  .prop { background: var(--surface2); border-radius: var(--radius-sm); padding: 10px 13px; }
+  .prop-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); margin-bottom: 4px; }
+  .prop-val { font-size: 13px; font-weight: 600; color: var(--text); }
+  .sec-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); margin: 18px 0 8px; }
+  .tac-dung { font-size: 15px; font-weight: 500; color: var(--green-mid); padding: 10px 14px; background: var(--green-light); border-radius: var(--radius-sm); }
+  .use-list { list-style: none; }
+  .use-list li { font-size: 14px; color: var(--text); padding: 7px 0; border-bottom: 1px solid var(--border); display: flex; gap: 10px; }
+  .use-list li:last-child { border: none; }
+  .use-list li::before { content: '›'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+  .bai-thuoc { font-size: 14px; color: var(--text2); background: var(--surface2); padding: 10px 14px; border-radius: var(--radius-sm); border-left: 3px solid var(--green); }
+  .caution-box { background: var(--amber-light); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 14px; }
+  .caution-box strong { display: flex; align-items: center; gap: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--amber-dark); margin-bottom: 5px; }
+  .caution-box p { font-size: 13px; color: var(--amber-dark); }
+  .close-det { margin-top: 16px; padding: 7px 18px; border: 1px solid var(--border2); border-radius: var(--radius-pill); background: transparent; cursor: pointer; font-size: 13px; font-family: 'Be Vietnam Pro', sans-serif; color: var(--text2); }
+  .close-det:hover { background: var(--surface2); }
+  .no-results { text-align: center; padding: 40px; color: var(--text3); font-size: 14px; }
+
+  /* ── QUIZ ── */
+  .quiz-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+  .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .quiz-top h2 { font-size: 18px; font-weight: 600; }
+  .score-pill { background: var(--surface2); border-radius: var(--radius-pill); padding: 5px 14px; font-size: 13px; font-weight: 500; color: var(--text2); }
+  .prog-bar { height: 5px; background: var(--surface2); border-radius: 3px; margin-bottom: 20px; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--green); border-radius: 3px; transition: width 0.35s ease; }
+  .q-text { font-size: 15px; color: var(--text); margin-bottom: 16px; line-height: 1.6; min-height: 50px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opt { padding: 11px 14px; border: 1px solid var(--border2); border-radius: var(--radius-sm); background: transparent; cursor: pointer; font-size: 13px; font-family: 'Be Vietnam Pro', sans-serif; color: var(--text); text-align: left; transition: all 0.12s; line-height: 1.4; }
+  .opt:hover:not(:disabled) { background: var(--surface2); border-color: var(--green); }
+  .opt.correct { background: #EAF3DE; border-color: #3B6D11; color: #27500A; font-weight: 500; }
+  .opt.wrong { background: var(--red-light); border-color: var(--red-mid); color: var(--red-mid); }
+  .q-fb { font-size: 14px; margin-top: 12px; padding: 10px 14px; border-radius: var(--radius-sm); display: none; }
+  .fb-ok { background: #EAF3DE; color: #27500A; }
+  .fb-no { background: var(--red-light); color: var(--red-mid); }
+  .quiz-next { display: none; margin-top: 14px; padding: 9px 22px; border: 1px solid var(--border2); border-radius: var(--radius-pill); background: var(--surface2); cursor: pointer; font-size: 14px; font-family: 'Be Vietnam Pro', sans-serif; color: var(--text); }
+  .quiz-next:hover { border-color: var(--green); background: var(--green-light); }
+  .quiz-done { text-align: center; padding: 24px 0; }
+  .quiz-done .final-score { font-size: 48px; font-weight: 700; color: var(--green); }
+  .quiz-done p { font-size: 15px; color: var(--text2); margin: 8px 0 20px; }
+  .restart-btn { padding: 10px 28px; background: var(--green); color: #fff; border: none; border-radius: var(--radius-pill); font-size: 14px; font-family: 'Be Vietnam Pro', sans-serif; font-weight: 500; cursor: pointer; }
+  .restart-btn:hover { background: var(--green-mid); }
+
+  /* ── FOOTER ── */
+  footer { text-align: center; padding: 32px 16px; font-size: 12px; color: var(--text3); border-top: 1px solid var(--border); }
+
+  @media (max-width: 520px) {
+    .opts { grid-template-columns: 1fr; }
+    .props-row { grid-template-columns: 1fr 1fr; }
+    .detail-top { flex-direction: column; gap: 12px; }
+    .hero-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Đông y học</div>
+  <h1>Học Thuốc <span>Giải Biểu</span></h1>
+  <p>Hệ thống ôn tập các vị thuốc phát tán phong hàn, phong nhiệt và phong thấp theo y học cổ truyền.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">25</div><div class="stat-label">Vị thuốc</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Nhóm thuốc</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Câu hỏi luyện tập</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="setMode('browse',this)">🌿 Duyệt thuốc</button>
+    <button class="nav-tab" onclick="setMode('quiz',this)">📝 Kiểm tra</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="container">
+
+    <!-- BROWSE -->
+    <div id="browse">
+      <div class="search-wrap">
+        <input type="text" id="search" placeholder="Tìm vị thuốc, tác dụng..." oninput="filter()">
+      </div>
+      <div class="chips">
+        <button class="chip active" onclick="setCat('all',this)">Tất cả (25)</button>
+        <button class="chip" onclick="setCat('han',this)">Phong hàn (10)</button>
+        <button class="chip" onclick="setCat('nhiet',this)">Phong nhiệt (6)</button>
+        <button class="chip" onclick="setCat('thap',this)">Phong thấp (9)</button>
+      </div>
+      <div id="detail" class="detail"></div>
+      <div class="cards" id="cards"></div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz" style="display:none;">
+      <div class="quiz-wrap">
+        <div class="quiz-top">
+          <h2>Ôn luyện trắc nghiệm</h2>
+          <span class="score-pill" id="score">0 / 0</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+        <div id="quiz-body">
+          <div class="q-text" id="qtext"></div>
+          <div class="opts" id="qopts"></div>
+          <div class="q-fb" id="qfb"></div>
+          <button class="quiz-next" id="qnext" onclick="nextQ()">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>Dữ liệu theo tài liệu Đông y học cổ truyền Việt Nam · Chỉ dùng cho mục đích học tập</footer>
+
+<script>
+const DATA = [
+  {id:1,name:"Quế chi",e:"🌿",lat:"Cinnamomum cassia",fam:"Họ Long não (Lauraceae)",cat:"han",tinh:"Cay, ngọt, ấm",kinh:"Tâm, phế, bàng quang",td:"Phát hãn giải cơ, ôn kinh, thông dương",ud:["Cảm mạo phong hàn có mồ hôi (biểu hư)","Thống kinh, bế kinh do hàn thấp","Đau khớp, đau thần kinh, cơ cứng do lạnh","Chữa ho và long đờm","Hoá khí lợi tiểu, trừ ứ nước"],lieu:"8–12g/ngày",ck:"Âm hư hỏa vượng, cao huyết áp thể can dương thịnh; phụ nữ có thai cẩn thận",bt:"Quế chi thang, Ngũ linh tán"},
+  {id:2,name:"Gừng sống",e:"🫚",lat:"Zingiber officinale",fam:"Họ Gừng (Zingiberaceae)",cat:"han",tinh:"Cay, hơi ấm",kinh:"Phế, vị, tỳ",td:"Giải biểu phát hãn, chữa nôn do lạnh, giải độc",ud:["Cảm mạo do lạnh — tá dược trong bài giải biểu","Nôn mửa do lạnh (phối hợp Bán hạ)","Ho do lạnh — dùng với Tô tử, Hạnh nhân","Kích thích tiêu hoá, chống đầy hơi","Giải độc Bán hạ, Nam tinh, Phụ tử"],lieu:"5–12g/ngày",ck:"Ho do phế nhiệt, vị nhiệt gây nôn mửa",bt:"Quế chi thang, Cát căn thang, Tiểu sài hồ"},
+  {id:3,name:"Tía tô",e:"🍃",lat:"Perilla ocymoides",fam:"Họ Bạc hà (Lamiaceae)",cat:"han",tinh:"Cay, ấm",kinh:"Phế, tỳ",td:"Phát tán phong hàn, lý khí",ud:["Cảm mạo do lạnh — ăn lá với cháo nóng","Ho và long đờm","Giải uất — ngực bụng đầy trướng, khó thở","Nôn mửa","An thai khi thai khí không điều hoà","Giải độc — viêm tuyến vú, ngộ độc cua cá"],lieu:"6–12g/ngày",ck:"Cẩn thận người khí hư, biểu hư (thuốc tán khí mạnh)",bt:"Hương tô tán, Tử tô ẩm"},
+  {id:4,name:"Kinh giới",e:"🌱",lat:"Elsholzia cristata",fam:"Họ Bạc hà (Lamiaceae)",cat:"han",tinh:"Cay, ấm",kinh:"Phế, can",td:"Phát tán phong hàn, tán ứ chỉ huyết",ud:["Cảm mạo do lạnh","Đau dây thần kinh do lạnh","Làm mọc ban chẩn","Giải độc, giải dị ứng, chữa ngứa","Cầm máu — đái ra máu, chảy máu cam"],lieu:"4–12g/ngày",ck:"Dùng hoa Kinh giới sao đen để cầm máu",bt:"Kinh giới tuệ, Kinh giới thán"},
+  {id:5,name:"Hành (Thông bạch)",e:"🧅",lat:"Allium fistulosum",fam:"Họ Hành (Alliaceae)",cat:"han",tinh:"Cay, đắng, ấm",kinh:"Phế, vị",td:"Phát tán phong hàn, lý khí",ud:["Cảm mạo do lạnh","Thống kinh do gặp lạnh","Đau bụng do gặp lạnh","Chữa mụn nhọt khi mới viêm"],lieu:"3–6g/ngày",ck:"Không dùng người biểu hư; không dùng chung mật, táo, địa hoàng, thường sơn",bt:"Dùng độc vị hoặc phối hợp"},
+  {id:6,name:"Bạch chỉ",e:"🌾",lat:"Angelica dahurica",fam:"Họ Hoa tán (Apiaceae)",cat:"han",tinh:"Cay, ấm",kinh:"Phế, vị",td:"Phát tán phong hàn, cắt cơn đau, tiêu viêm",ud:["Đau đầu, trán, răng, chảy nước mắt do phong hàn","Viêm mũi dị ứng, ngạt mũi","Tiêu viêm, bớt mủ trong viêm tuyến vú","Chữa loét do rắn cắn, rết cắn"],lieu:"4–12g/ngày",ck:"Không dùng người âm hư (làm huyết hao, khí tán)",bt:"Phối hợp Phòng phong, Khương hoạt, Tân di"},
+  {id:7,name:"Ma hoàng",e:"🌿",lat:"Ephedra sinica",fam:"Họ Ma hoàng (Ephedraceae)",cat:"han",tinh:"Cay, ấm",kinh:"Phế, bàng quang",td:"Làm ra mồ hôi, bình suyễn, lợi niệu",ud:["Cảm mạo phong hàn biểu thực","Hen suyễn do cảm lạnh, viêm mũi dị ứng","Phù thũng — viêm cầu thận cấp do lạnh","Hoàng đản do viêm gan siêu vi"],lieu:"4–12g/ngày (ra mồ hôi), 2–3g/ngày (hen)",ck:"Không dùng đạo hãn, tự hãn, suyễn do thận không nạp khí",bt:"Ma hoàng thang, Ma hạnh thạch cam thang, Việt tỳ thang"},
+  {id:8,name:"Tế tân",e:"🌿",lat:"Asarum sieboldii",fam:"Họ Mộc hương (Aristolochiaceae)",cat:"han",tinh:"Cay, ấm",kinh:"Tâm, phế, thận, can",td:"Phát tán phong hàn, thống kinh hoạt lạc, trừ đờm",ud:["Cảm mạo phong hàn — đau người, nhức đầu","Ho và đờm nhiều (dùng với Can khương, Ngũ vị tử)","Đau khớp và đau thần kinh do lạnh"],lieu:"2–4g/ngày",ck:"Phối hợp Cảo bản, Phòng phong cho chứng đau đầu",bt:"Phối hợp Cảo bản, Phòng phong"},
+  {id:9,name:"Cảo bản",e:"🌱",lat:"Ligusticum sinense",fam:"Họ Hoa tán (Apiaceae)",cat:"han",tinh:"Cay, ấm",kinh:"Bàng quang",td:"Phát tán phong hàn, chữa nhức đầu do lạnh",ud:["Cảm mạo do lạnh","Đau đầu, đau răng lợi, đau vùng gáy (kinh thái dương)","Đau bụng lạnh","Đau khớp xương do phong hàn thấp"],lieu:"8–12g/ngày",ck:"Chữa đặc hiệu vùng đỉnh đầu và gáy",bt:"Phối hợp Bạch chỉ, Khương hoạt"},
+  {id:10,name:"Tân di",e:"🌸",lat:"Magnolia spp.",fam:"Họ Mộc lan (Magnoliaceae)",cat:"han",tinh:"Cay, ấm",kinh:"Phế, vị",td:"Phát tán phong hàn, chữa đau đầu, ngạt mũi",ud:["Cảm mạo do lạnh, nhức đầu do phong hàn","Viêm mũi dị ứng do lạnh, ngạt mũi","Mất cảm giác ngửi sau khi bị cúm"],lieu:"3–6g/ngày",ck:"Tính ôn — chữa phong hàn; phong nhiệt phải phối hợp thuốc tân lương",bt:"Phối hợp Ké đầu ngựa, Bạch chỉ, Phòng phong"},
+  {id:11,name:"Cát căn",e:"🌿",lat:"Pueraria thomsonii",fam:"Họ Đậu (Fabaceae)",cat:"nhiet",tinh:"Ngọt, cay, lương, bình",kinh:"Tỳ, vị",td:"Lương thanh tán nhiệt, sinh tân chỉ khát, thăng dương chỉ tả",ud:["Cảm mạo có sốt — không có mồ hôi, miệng khát","Ỉa chảy nhiễm trùng","Chỉ khát sinh tân dịch khi sốt cao","Co cứng cơ gây đau vai gáy, nhức đầu","Giải độc, làm mọc ban chẩn — sởi, thủy đậu"],lieu:"12–16g/ngày (sống giải nhiệt, sao vàng cầm ỉa chảy)",ck:"Không dùng người biểu hư có mồ hôi, trẻ sởi đã mọc tốt",bt:"Cát căn cầm liên thang, Cát căn thang"},
+  {id:12,name:"Bạc hà",e:"🌿",lat:"Mentha arvensis",fam:"Họ Hoa môi (Lamiaceae)",cat:"nhiet",tinh:"Cay, mát, thơm",kinh:"Phế, can",td:"Phát tán phong nhiệt, chữa mắt họng đau, mọc ban",ud:["Ngoại cảm phong nhiệt, biểu chứng ôn bệnh","Viêm màng tiếp hợp cấp dị ứng, siêu vi trùng","Viêm họng, đau họng, ho có sốt","Làm mọc ban chẩn — sởi, thủy đậu, sốt phát ban"],lieu:"4–8g/ngày",ck:"Không dùng người yếu, nhiều mồ hôi, khí hư, huyết táo",bt:"Phối hợp Tang diệp, Cúc hoa"},
+  {id:13,name:"Tang diệp",e:"🍂",lat:"Morus alba",fam:"Họ Dâu tằm (Moraceae)",cat:"nhiet",tinh:"Ngọt, đắng, lạnh",kinh:"Phế, can",td:"Phát tán phong nhiệt, lương huyết, nhuận phế",ud:["Cảm mạo phong nhiệt, hạ sốt","Đau mắt đỏ, mắt sưng nhiều dử","Ho, viêm họng, họng khô","Giải dị ứng, lương huyết, chỉ huyết"],lieu:"8–12g/ngày",ck:"Thận trọng khi dùng cho phụ nữ cho con bú (sợ mất sữa)",bt:"Phối hợp Bạc hà, Cúc hoa, Thảo quyết minh"},
+  {id:14,name:"Cúc hoa",e:"🌼",lat:"Chrysanthemum spp.",fam:"Họ Cúc (Asteraceae)",cat:"nhiet",tinh:"Cay, ngọt, đắng, hơi lạnh",kinh:"Phế, can",td:"Phát tán phong nhiệt, giải độc giáng hoả",ud:["Cảm mạo phong nhiệt, bệnh truyền nhiễm đầu","Nhức đầu, đau mắt đỏ, mắt sưng đau","Cao huyết áp thể can hoả vượng","Chữa mụn nhọt"],lieu:"8–12g/ngày",ck:"Không dùng tỳ vị hư hàn, ỉa chảy mạn tính. Hoàng cúc (phong nhiệt), Bạch cúc (bình can minh mục)",bt:"Phối hợp Tang diệp, Bạc hà, Kinh giới"},
+  {id:15,name:"Sài hồ",e:"🌿",lat:"Bupleurum chinense",fam:"Họ Hoa tán (Apiaceae)",cat:"nhiet",tinh:"Cay, đắng, lạnh",kinh:"Can, đởm, tâm bào, tam tiêu",td:"Hoà giải thiếu dương, sơ can giải uất, thăng dương",ud:["Cảm mạo bán biểu bán lý — lúc nóng lúc rét, ngực sườn đầy tức","Chữa sốt rét","Sơ can giải uất — hysteria, suy nhược thần kinh, rối loạn kinh nguyệt","Viêm màng tiếp hợp cấp","Chứng sa — sa trực tràng, sa dạ dày, thoát vị bẹn"],lieu:"3–6g/ngày",ck:"Không dùng chân âm khuy tổn, can dương thượng thăng. Sống (hoà giải), Tẩm giấm (sơ can)",bt:"Tiểu sài hồ thang, Tiêu giao tán, Bổ trung ích khí thang"},
+  {id:16,name:"Ngưu bàng tử",e:"🌱",lat:"Arctium lappa",fam:"Họ Cúc (Asteraceae)",cat:"nhiet",tinh:"Cay, đắng, lạnh",kinh:"Phế, vị",td:"Phát tán phong nhiệt, chữa hen suyễn, lợi niệu",ud:["Cảm mạo có sốt, làm mọc ban sởi, thủy đậu","Dị ứng gây phù, ngứa, nổi ban","Hen suyễn, ho, viêm họng","Lợi niệu, trừ phù thũng"],lieu:"4–12g/ngày",ck:"Phối hợp với thuốc phát tán phong nhiệt khác",bt:"Phối hợp Tang diệp, Bạc hà"},
+  {id:17,name:"Hy thiêm",e:"🌿",lat:"Siegesbeckia orientalis",fam:"Họ Cúc (Asteraceae)",cat:"thap",tinh:"Đắng, lạnh",kinh:"Can, thận",td:"Thanh nhiệt, trừ phong thấp, giải độc",ud:["Viêm khớp cấp, viêm đa khớp có sưng nóng đỏ đau","Đau các dây thần kinh","Mụn nhọt, dị ứng"],lieu:"12–16g/ngày",ck:"Không dùng cho người phong thấp có hư hàn",bt:"Phối hợp Ké đầu ngựa, Phòng phong, Đương quy"},
+  {id:18,name:"Tang ký sinh",e:"🌿",lat:"Loranthus parasiticus",fam:"Họ Tầm gửi (Loranthaceae)",cat:"thap",tinh:"Đắng, bình",kinh:"Can, thận",td:"Khu phong trừ thấp, bổ thận, an thai",ud:["Đau khớp xương, đau thần kinh ngoại biên","Đau lưng người già","Trẻ chậm biết đi, răng mọc chậm","Dưỡng huyết an thai, phòng sẩy thai do huyết hư"],lieu:"12–24g/ngày",ck:"Thận trọng khi không có phong thấp",bt:"Phối hợp Độc hoạt, Tần giao, Tế tân"},
+  {id:19,name:"Ké đầu ngựa",e:"🌾",lat:"Xanthium strumarium",fam:"Họ Cúc (Asteraceae)",cat:"thap",tinh:"Cay, đắng, ngọt, ấm",kinh:"Phế",td:"Phát tán phong hàn/phong thấp, thông khiếu, giải dị ứng",ud:["Đau khớp và đau dây thần kinh","Cảm mạo do lạnh","Viêm mũi dị ứng do lạnh — phối hợp Tân di, Bạch chỉ, Bạc hà","Mụn nhọt, viêm hạch","Lợi niệu, trừ phù thũng"],lieu:"4–12g/ngày",ck:"Không dùng người huyết hư. Không quá liều (gây nôn, đau bụng, ỉa chảy)",bt:"Phối hợp Uy linh tiên, Xuyên khung"},
+  {id:20,name:"Phòng phong",e:"🌱",lat:"Ledebouriella seseloides",fam:"Họ Hoa tán (Apiaceae)",cat:"thap",tinh:"Cay, ngọt, ấm",kinh:"Can, bàng quang",td:"Tân ôn giải biểu, trừ phong thấp",ud:["Ngoại cảm phong hàn — đau đầu, đau người","Đau dây thần kinh, co cứng cơ, đau khớp","Giải dị ứng, chữa ngứa nổi ban do lạnh"],lieu:"6–12g/ngày",ck:"Không dùng người huyết hư phong động, âm hư hỏa vượng",bt:"Phối hợp Kinh giới, Khương hoạt"},
+  {id:21,name:"Khương hoạt",e:"🌿",lat:"Ostericum incisum",fam:"Họ Hoa tán (Apiaceae)",cat:"thap",tinh:"Cay, đắng, ấm",kinh:"Bàng quang, can, thận",td:"Phát tán phong hàn/phong thấp, trừ đau",ud:["Viêm khớp mãn, đau dây thần kinh, đau cơ do lạnh","Cảm lạnh gây đau nhức khớp, mình mẩy"],lieu:"4–12g/ngày",ck:"Không dùng người khí huyết hư có chứng tý, âm hư có đau đầu",bt:"Phối hợp Phòng phong, Bạch chỉ"},
+  {id:22,name:"Độc hoạt",e:"🌿",lat:"Angelica pubescens",fam:"Họ Hoa tán (Apiaceae)",cat:"thap",tinh:"Đắng, cay, hơi ấm",kinh:"Thận, bàng quang, can",td:"Trừ phong thấp, phong hàn",ud:["Đau khớp, đau thần kinh từ lưng trở xuống (vào thận)","Cảm mạo do lạnh"],lieu:"6–12g/ngày",ck:"Không dùng âm hư hỏa vượng, sốt cao không sợ rét",bt:"Phối hợp Tang ký sinh, Tế tân, Phòng phong, Tần giao"},
+  {id:23,name:"Uy linh tiên",e:"🌿",lat:"Clematis chinensis",fam:"Họ Mao lương (Ranunculaceae)",cat:"thap",tinh:"Cay, ấm, mặn",kinh:"Bàng quang",td:"Trừ phong thấp, thống kinh hoạt lạc, trừ đờm ẩm",ud:["Đau khớp, thần kinh — đặc biệt đau di chuyển, tê dại, co rút","Ho và long đờm","Chữa hóc xương (sắc ngậm nuốt dần)","Dùng ngoài ngâm rượu chữa hắc lào"],lieu:"4–12g/ngày",ck:"Không dùng âm hư đau lưng, đau gối; không dùng khi trệ thượng vị",bt:"Phối hợp Độc hoạt, Phòng phong, Đương quy"},
+  {id:24,name:"Thổ phục linh",e:"🌿",lat:"Smilax glabra",fam:"Họ Khúc khắc (Smilacaceae)",cat:"thap",tinh:"Ngọt, bình",kinh:"Can, thận, vị",td:"Trừ phong thấp, thanh nhiệt giải độc",ud:["Viêm khớp cấp, viêm đa khớp có sưng nóng đỏ đau","Mụn nhọt, ỉa chảy nhiễm khuẩn"],lieu:"6–12g/ngày (có thể đến 40g)",ck:"Dùng trong viêm khớp nhiệt chứng",bt:"Phối hợp Hy thiêm, Thương truật"},
+  {id:25,name:"Thương truật",e:"🌿",lat:"Atractylodes lancea",fam:"Họ Cúc (Asteraceae)",cat:"thap",tinh:"Cay, đắng, ấm",kinh:"Tỳ, vị",td:"Tán hàn giải biểu, kiện tỳ táo thấp, giải độc",ud:["Cảm mạo do lạnh kết hợp thấp — đau đầu nặng người","Đau khớp, dây thần kinh do lạnh (phối hợp Hoàng bá khi có sốt)","Kích thích tiêu hoá, chống đầy hơi, cầm ỉa chảy","Quáng gà, giảm thị lực do can thận hư","Chữa hen và đờm nhiều"],lieu:"4–6g/ngày",ck:"Không dùng âm hư nội nhiệt, ra mồ hôi nhiều do khí hư",bt:"Bổ hư minh mục hoàn"},
+];
+
+const CATMAP = {han:"Phong hàn",nhiet:"Phong nhiệt",thap:"Phong thấp"};
+const BADGECLS = {han:"badge-han",nhiet:"badge-nhiet",thap:"badge-thap"};
+
+let curCat = "all", curSearch = "", activeId = null;
+
+function getFiltered() {
+  return DATA.filter(h => {
+    const mc = curCat==="all" || h.cat===curCat;
+    const q = curSearch.toLowerCase();
+    const mq = !q || h.name.toLowerCase().includes(q) || h.td.toLowerCase().includes(q);
+    return mc && mq;
+  });
+}
+
+function renderCards() {
+  const grid = document.getElementById("cards");
+  const list = getFiltered();
+  if(!list.length){grid.innerHTML='<div class="no-results">Không tìm thấy vị thuốc nào.</div>';return;}
+  grid.innerHTML = list.map(h=>`
+    <div class="card" onclick="showDetail(${h.id})">
+      <span class="card-emoji">${h.e}</span>
+      <div class="card-name">${h.name}</div>
+      <div class="card-latin">${h.lat}</div>
+      <div class="card-tags"><span class="badge ${BADGECLS[h.cat]}">${CATMAP[h.cat]}</span></div>
+    </div>`).join("");
+}
+
+function showDetail(id) {
+  const h = DATA.find(x=>x.id===id);
+  if(!h) return;
+  activeId = id;
+  const el = document.getElementById("detail");
+  el.innerHTML = `
+    <div class="detail-top">
+      <div class="detail-icon">${h.e}</div>
+      <div class="detail-info">
+        <h2>${h.name}</h2>
+        <div class="latin">${h.lat}</div>
+        <div class="family">${h.fam}</div>
+      </div>
+    </div>
+    <div class="tac-dung">${h.td}</div>
+    <div class="props-row">
+      <div class="prop"><div class="prop-lbl">Tính vị</div><div class="prop-val">${h.tinh}</div></div>
+      <div class="prop"><div class="prop-lbl">Quy kinh</div><div class="prop-val">${h.kinh}</div></div>
+      <div class="prop"><div class="prop-lbl">Liều dùng</div><div class="prop-val">${h.lieu}</div></div>
+    </div>
+    <div class="sec-label">Ứng dụng lâm sàng</div>
+    <ul class="use-list">${h.ud.map(u=>`<li>${u}</li>`).join("")}</ul>
+    <div class="sec-label">Bài thuốc phối hợp</div>
+    <div class="bai-thuoc">${h.bt}</div>
+    <div class="caution-box"><strong>⚠ Cấm kị / Chú ý</strong><p>${h.ck}</p></div>
+    <button class="close-det" onclick="closeDetail()">✕ Đóng</button>
+  `;
+  el.classList.add("open");
+  el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function closeDetail(){document.getElementById("detail").classList.remove("open");activeId=null;}
+
+function setCat(c, el) {
+  curCat = c;
+  document.querySelectorAll(".chips .chip").forEach(x=>x.classList.remove("active"));
+  el.classList.add("active");
+  closeDetail(); renderCards();
+}
+
+function filter(){curSearch=document.getElementById("search").value;closeDetail();renderCards();}
+
+// QUIZ
+let qList=[], qIdx=0, qScore=0, qTotal=0, qDone=false;
+
+function shuffle(a){return [...a].sort(()=>Math.random()-0.5);}
+function getRandOthers(excludeId, key, n) {
+  const pool = [...new Set(DATA.filter(x=>x.id!==excludeId).map(x=>x[key]))];
+  return shuffle(pool).slice(0,n);
+}
+
+function buildQuiz() {
+  const qs = [];
+  DATA.forEach(h=>{
+    qs.push({q:`Vị thuốc "${h.name}" có tính vị là gì?`,ans:h.tinh,opts:shuffle([h.tinh,...getRandOthers(h.id,"tinh",3)])});
+    qs.push({q:`Vị thuốc "${h.name}" quy vào kinh nào?`,ans:h.kinh,opts:shuffle([h.kinh,...getRandOthers(h.id,"kinh",3)])});
+    qs.push({q:`Vị nào có tác dụng: "${h.td}"?`,ans:h.name,opts:shuffle([h.name,...getRandOthers(h.id,"name",3)])});
+  });
+  return shuffle(qs).slice(0,20);
+}
+
+function initQuiz() {
+  qList=buildQuiz(); qIdx=0; qScore=0; qTotal=0; qDone=false;
+  document.getElementById("score").textContent="0 / 0";
+  document.getElementById("prog").style.width="0%";
+  showQ();
+}
+
+function showQ() {
+  if(qIdx>=qList.length){showDone();return;}
+  const q=qList[qIdx];
+  document.getElementById("qtext").textContent=q.q;
+  document.getElementById("qopts").innerHTML=q.opts.map(o=>`<button class="opt" onclick="ansQ(this,'${o.replace(/'/g,"\\'")}','${q.ans.replace(/'/g,"\\'")}')"><span>${o}</span></button>`).join("");
+  document.getElementById("qfb").style.display="none";
+  document.getElementById("qnext").style.display="none";
+  document.getElementById("prog").style.width=(qIdx/qList.length*100)+"%";
+}
+
+function ansQ(el, chosen, ans) {
+  if(qDone) return; qDone=true; qTotal++;
+  const ok = chosen===ans;
+  if(ok) qScore++;
+  el.classList.add(ok?"correct":"wrong");
+  document.querySelectorAll(".opt").forEach(b=>{
+    b.disabled=true;
+    if(b.querySelector("span").textContent===ans) b.classList.add("correct");
+  });
+  const fb=document.getElementById("qfb");
+  fb.className="q-fb "+(ok?"fb-ok":"fb-no");
+  fb.textContent=ok?"✓ Chính xác!":"✗ Sai. Đáp án đúng: "+ans;
+  fb.style.display="block";
+  document.getElementById("qnext").style.display="inline-block";
+  document.getElementById("score").textContent=qScore+" / "+qTotal;
+  qDone=false;
+}
+
+function nextQ(){qIdx++;qDone=false;showQ();}
+
+function showDone() {
+  const pct = Math.round(qScore/20*100);
+  const msg = pct>=80?"Xuất sắc! 🎉":pct>=60?"Tốt lắm! 👍":"Cần ôn thêm nhé 📚";
+  document.getElementById("quiz-body").innerHTML=`
+    <div class="quiz-done">
+      <div class="final-score">${qScore}/20</div>
+      <p>${msg} · Đạt ${pct}%</p>
+      <button class="restart-btn" onclick="initQuiz()">Làm lại ↺</button>
+    </div>`;
+  document.getElementById("prog").style.width="100%";
+  document.getElementById("score").textContent=qScore+" / 20";
+}
+
+function setMode(m, el) {
+  document.querySelectorAll(".nav-tab").forEach(t=>t.classList.remove("active"));
+  el.classList.add("active");
+  document.getElementById("browse").style.display = m==="browse"?"":"none";
+  document.getElementById("quiz").style.display = m==="quiz"?"":"none";
+  if(m==="quiz") initQuiz();
+}
+
+renderCards();
+</script>
+</body>
+</html>
